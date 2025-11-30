@@ -6,6 +6,7 @@ Handles scraping ScanLily and creating package directories.
 import json
 import os
 import re
+import shutil
 from typing import Any, Optional
 
 import requests
@@ -294,7 +295,6 @@ class InventorySync:
             return True
 
         try:
-            import shutil
             shutil.rmtree(package_path)
             self.logger.info(f"Cleaned up package directory: {package_path}")
             return True

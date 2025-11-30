@@ -109,7 +109,9 @@ def download_file(
                 return False
 
             # Ensure destination directory exists
-            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            dir_path = os.path.dirname(destination)
+            if dir_path:
+                os.makedirs(dir_path, exist_ok=True)
 
             # Download in chunks
             downloaded_size = 0

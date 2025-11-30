@@ -108,9 +108,10 @@ class PDFGenerator:
         Args:
             data: Dictionary to check for PII fields.
         """
+        pii_fields_lower = {f.lower() for f in config.PII_FIELDS}
         found_pii = []
         for key in data:
-            if key.lower() in [f.lower() for f in config.PII_FIELDS]:
+            if key.lower() in pii_fields_lower:
                 found_pii.append(key)
 
         if found_pii:
